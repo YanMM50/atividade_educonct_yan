@@ -1,0 +1,642 @@
+/* ============================================================
+   EduConecta — style.css
+   Paleta: tons suaves de azul/índigo com acentos em âmbar
+   ============================================================ */
+
+/* ---------- Reset & variáveis ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary:      #4f46e5; /* índigo */
+  --color-primary-dark: #3730a3;
+  --color-primary-light:#e0e7ff;
+  --color-accent:       #f59e0b; /* âmbar */
+  --color-bg:           #f8fafc;
+  --color-surface:      #ffffff;
+  --color-text:         #1e293b;
+  --color-text-muted:   #64748b;
+  --color-border:       #e2e8f0;
+
+  /* cores por categoria */
+  --cat-curso:    #6366f1;
+  --cat-evento:   #10b981;
+  --cat-vaga:     #f59e0b;
+  --cat-workshop: #ec4899;
+
+  --radius:    12px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08);
+  --shadow-md: 0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,.14);
+  --transition: .22s ease;
+
+  /* altura da bottom nav — usada para compensar o padding do main */
+  --bottom-nav-height: 68px;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  /* espaço para a bottom nav fixa não sobrepor o conteúdo */
+  padding-bottom: var(--bottom-nav-height);
+}
+
+/* ============================================================
+   HEADER — barra superior com logo e ícone de busca
+   ============================================================ */
+.header {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: #fff;
+  padding: 20px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__logo {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.header__title {
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+/* Botão de busca (ícone lupa) no header */
+.header__search-btn {
+  background: rgba(255,255,255,.18);
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  transition: background var(--transition), transform var(--transition);
+  flex-shrink: 0;
+}
+
+.header__search-btn:hover {
+  background: rgba(255,255,255,.30);
+  transform: scale(1.08);
+}
+
+.header__search-btn[aria-expanded="true"] {
+  background: rgba(255,255,255,.35);
+}
+
+/* ============================================================
+   BARRA DE BUSCA EXPANSÍVEL (abaixo do header)
+   ============================================================ */
+.search-bar {
+  background: var(--color-primary-dark);
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height .3s ease, padding .3s ease;
+}
+
+.search-bar.open {
+  max-height: 80px;
+  padding: 12px 0;
+}
+
+.search-bar__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 11px 16px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  background: rgba(255,255,255,.15);
+  color: #fff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: rgba(255,255,255,.65);
+}
+
+.search-input:focus {
+  border-color: rgba(255,255,255,.75);
+  box-shadow: 0 0 0 3px rgba(255,255,255,.15);
+}
+
+/* ============================================================
+   MAIN
+   ============================================================ */
+.main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 24px 20px 32px;
+}
+
+/* ============================================================
+   FILTROS POR CATEGORIA
+   ============================================================ */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.filter-btn {
+  padding: 9px 20px;
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+/* Filtro ativo — destaque visual */
+.filter-btn.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(79,70,229,.35);
+}
+
+/* ============================================================
+   CONTADOR DE RESULTADOS
+   ============================================================ */
+.results-count {
+  font-size: .85rem;
+  color: var(--color-text-muted);
+  margin-bottom: 20px;
+}
+
+/* ============================================================
+   GRID DE CARDS
+   ============================================================ */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Faixa colorida no topo do card (definida por --cat-color) */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--cat-color, var(--color-primary));
+}
+
+/* Efeito hover — elevação */
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Badge de categoria */
+.card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .4px;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--cat-color, var(--color-primary));
+  align-self: flex-start;
+}
+
+.card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.card__description {
+  font-size: .9rem;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  flex: 1;
+}
+
+/* Meta: data e local */
+.card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.card__meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .82rem;
+  color: var(--color-text-muted);
+}
+
+.card__meta-item svg {
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   ESTADO VAZIO
+   ============================================================ */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-state__icon { font-size: 3rem; }
+.empty-state__text { color: var(--color-text-muted); font-size: 1rem; }
+.hidden { display: none !important; }
+
+/* ============================================================
+   BOTTOM NAVIGATION — barra de navegação inferior
+   ============================================================ */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-height);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: stretch;
+  box-shadow: 0 -4px 16px rgba(0,0,0,.08);
+  z-index: 200;
+}
+
+.bottom-nav__item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: .7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color var(--transition), background var(--transition);
+  padding: 8px 0;
+  position: relative;
+}
+
+.bottom-nav__item:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-light);
+}
+
+/* Item ativo — destaque com cor primária */
+.bottom-nav__item.active {
+  color: var(--color-primary);
+}
+
+/* Indicador (bolinha/traço) acima do item ativo */
+.bottom-nav__item.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--color-primary);
+}
+
+/* ============================================================
+   HEADER — botão de ação genérico (usado no perfil)
+   ============================================================ */
+.header__action-btn {
+  background: rgba(255,255,255,.18);
+  border: none;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #fff;
+  transition: background var(--transition), transform var(--transition);
+  flex-shrink: 0;
+}
+
+.header__action-btn:hover {
+  background: rgba(255,255,255,.30);
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   TELA DE PERFIL
+   ============================================================ */
+
+/* Ajuste de padding do main no perfil */
+.perfil-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 28px;
+}
+
+/* --- Hero: avatar + nome --- */
+.perfil-hero {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.perfil-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(79,70,229,.35);
+}
+
+.perfil-avatar__initials {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -1px;
+}
+
+.perfil-hero__name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+.perfil-hero__sub {
+  font-size: .85rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+}
+
+.perfil-hero__local {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: .82rem;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+}
+
+/* --- Botão Editar Perfil --- */
+.btn-editar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-primary);
+  font-size: .95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-editar:hover {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(79,70,229,.30);
+}
+
+/* --- Contadores de atividade --- */
+.perfil-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 18px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Contador com destaque de cor */
+.stat-card--accent {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.stat-card--accent .stat-card__value,
+.stat-card--accent .stat-card__label {
+  color: #fff;
+}
+
+.stat-card__value {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.stat-card__label {
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .3px;
+}
+
+/* --- Divisor com label --- */
+.perfil-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-muted);
+  font-size: .82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.perfil-divider::before,
+.perfil-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* --- Lista de itens salvos --- */
+.salvos-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.salvo-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--cat-color, var(--color-primary));
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.salvo-item:hover {
+  transform: translateX(4px);
+  box-shadow: var(--shadow-md);
+}
+
+.salvo-item__left {
+  font-size: 1.5rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.salvo-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.salvo-item__titulo {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.salvo-item__meta {
+  font-size: .78rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.salvo-item__badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .3px;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+@media (max-width: 600px) {
+  .header {
+    padding: 14px 16px;
+  }
+
+  .main {
+    padding: 16px 14px 28px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-btn {
+    padding: 8px 16px;
+    font-size: .85rem;
+  }
+}

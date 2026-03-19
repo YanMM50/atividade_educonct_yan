@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduConecta — Perfil</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="header">
+    <div class="header__inner">
+      <div class="header__brand">
+        <span class="header__logo">🎓</span>
+        <h1 class="header__title">EduConecta</h1>
+      </div>
+      <button class="header__action-btn" id="btnEditarHeader" aria-label="Editar perfil">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main perfil-main">
+
+    <section class="perfil-hero">
+      <div class="perfil-avatar" aria-label="Avatar do estudante">
+        <span class="perfil-avatar__initials" id="avatarInitials">YM</span>
+      </div>
+      <div class="perfil-hero__info">
+        <h2 class="perfil-hero__name" id="nomeEstudante">Yan Mendes</h2>
+        <p class="perfil-hero__sub">Estudante · Curso Técnico</p>
+        <p class="perfil-hero__local">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          Salvador, BA
+        </p>
+      </div>
+    </section>
+
+    <button class="btn-editar" id="btnEditar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+      Editar Perfil
+    </button>
+
+    <section class="perfil-stats" aria-label="Estatísticas de atividade">
+      <div class="stat-card">
+        <span class="stat-card__value" id="countVisualizou">18</span>
+        <span class="stat-card__label">Visualizadas</span>
+      </div>
+      <div class="stat-card stat-card--accent">
+        <span class="stat-card__value" id="countInscreveu">4</span>
+        <span class="stat-card__label">Inscrições</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__value" id="countSalvos">7</span>
+        <span class="stat-card__label">Salvas</span>
+      </div>
+    </section>
+
+    <div class="perfil-divider">
+      <span class="perfil-divider__label">Oportunidades Salvas</span>
+    </div>
+
+    <section class="salvos-lista" id="salvosList" aria-label="Oportunidades salvas"></section>
+
+    <div class="empty-state hidden" id="emptyState">
+      <span class="empty-state__icon">🔖</span>
+      <p class="empty-state__text">Nenhuma oportunidade salva ainda.</p>
+    </div>
+
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+
+    <button class="bottom-nav__item" data-href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        <polyline points="9 22 9 12 15 12 15 22"/>
+      </svg>
+      <span>Home</span>
+    </button>
+
+    <button class="bottom-nav__item" data-href="index.html#buscar">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <span>Buscar</span>
+    </button>
+
+    <button class="bottom-nav__item" data-href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+      </svg>
+      <span>Salvos</span>
+    </button>
+
+    <button class="bottom-nav__item active" data-href="perfil.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      <span>Perfil</span>
+    </button>
+
+  </nav>
+
+  <script>
+    const salvas = [
+      { titulo: "Bootcamp de Desenvolvimento Web", categoria: "curso",    data: "2026-04-05", local: "Online (ao vivo)" },
+      { titulo: "Estágio em UX/UI Design",         categoria: "vaga",     data: "2026-04-01", local: "Remoto" },
+      { titulo: "Workshop de Figma para Iniciantes",categoria: "workshop", data: "2026-04-19", local: "Online (gravado + ao vivo)" },
+      { titulo: "Hackathon Universitário de IA",    categoria: "evento",   data: "2026-05-03", local: "USP — São Paulo, SP" },
+      { titulo: "Workshop de Git e GitHub",         categoria: "workshop", data: "2026-04-26", local: "Online (ao vivo)" },
+      { titulo: "Vaga: Analista de QA Trainee",     categoria: "vaga",     data: "2026-04-15", local: "Remoto" },
+      { titulo: "Fórum Estudantil de Carreiras Tech",categoria: "evento",  data: "2026-05-17", local: "PUCRS — Porto Alegre, RS" },
+    ];
+
+    const categoriaConfig = {
+      curso:    { label: "Curso",    cor: "#6366f1", icone: "📚" },
+      evento:   { label: "Evento",   cor: "#10b981", icone: "🗓️" },
+      vaga:     { label: "Vaga",     cor: "#f59e0b", icone: "💼" },
+      workshop: { label: "Workshop", cor: "#ec4899", icone: "🛠️" },
+    };
+
+    function formatarData(iso) {
+      const [ano, mes, dia] = iso.split("-");
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function renderizarSalvos() {
+      const lista      = document.getElementById("salvosList");
+      const emptyState = document.getElementById("emptyState");
+
+      if (salvas.length === 0) {
+        lista.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      lista.innerHTML = salvas.map((item) => {
+        const cfg = categoriaConfig[item.categoria] || { label: item.categoria, cor: "#4f46e5", icone: "📌" };
+        return `
+          <article class="salvo-item" style="--cat-color: ${cfg.cor};">
+            <div class="salvo-item__left">
+              <span class="salvo-item__icone">${cfg.icone}</span>
+            </div>
+            <div class="salvo-item__body">
+              <p class="salvo-item__titulo">${item.titulo}</p>
+              <p class="salvo-item__meta">${formatarData(item.data)} &bull; ${item.local}</p>
+            </div>
+            <span class="salvo-item__badge" style="background:${cfg.cor};">${cfg.label}</span>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function gerarIniciais(nome) {
+      return nome.trim().split(" ")
+        .filter(Boolean)
+        .slice(0, 2)
+        .map(p => p[0].toUpperCase())
+        .join("");
+    }
+
+    function inicializarNav() {
+      document.querySelectorAll(".bottom-nav__item[data-href]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          window.location.href = btn.dataset.href;
+        });
+      });
+    }
+
+    function inicializarEditar() {
+      const handler = () => alert("✏️ Funcionalidade de edição de perfil em breve!");
+      document.getElementById("btnEditar").addEventListener("click", handler);
+      document.getElementById("btnEditarHeader").addEventListener("click", handler);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const nome = document.getElementById("nomeEstudante").textContent;
+      document.getElementById("avatarInitials").textContent = gerarIniciais(nome);
+      renderizarSalvos();
+      inicializarNav();
+      inicializarEditar();
+    });
+  </script>
+</body>
+</html>
